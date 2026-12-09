@@ -50,9 +50,8 @@ task needs only a single thread.
 
 ## Source
 
-- "7 agent orchestration patterns backed by research", YouTube talk
-  (https://www.youtube.com/watch?v=IA6tr2Vq-3s); speaker not named in the
-  transcript. Transcript:
+- "7 agent orchestration patterns backed by research", YouTube talk by CS Dojo
+  (https://www.youtube.com/watch?v=IA6tr2Vq-3s). Transcript:
   `youtube-transcript/7-agent-orchestration-patterns-backed-by-research.md`,
   pattern 5 at 6:57.
 - Evidence: two studies the speaker cites without naming them: one from 1995

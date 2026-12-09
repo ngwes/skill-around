@@ -44,9 +44,8 @@ Without automatic checks the pattern is still effective, but less so.
 
 ## Source
 
-- "7 agent orchestration patterns backed by research", YouTube talk
-  (https://www.youtube.com/watch?v=IA6tr2Vq-3s); speaker not named in the
-  transcript. Transcript:
+- "7 agent orchestration patterns backed by research", YouTube talk by CS Dojo
+  (https://www.youtube.com/watch?v=IA6tr2Vq-3s). Transcript:
   `youtube-transcript/7-agent-orchestration-patterns-backed-by-research.md`,
   pattern 3 at 3:45.
 - Evidence: one of five "building blocks" in a talk that presents its patterns

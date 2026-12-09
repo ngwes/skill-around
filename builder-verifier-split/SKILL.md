@@ -43,9 +43,8 @@ coordination cost, and more agents are not always better.
 
 ## Source
 
-- "7 agent orchestration patterns backed by research", YouTube talk
-  (https://www.youtube.com/watch?v=IA6tr2Vq-3s); speaker not named in the
-  transcript. Transcript:
+- "7 agent orchestration patterns backed by research", YouTube talk by CS Dojo
+  (https://www.youtube.com/watch?v=IA6tr2Vq-3s). Transcript:
   `youtube-transcript/7-agent-orchestration-patterns-backed-by-research.md`,
   pattern 1 at 1:44.
 - Evidence: introduced as research-backed; the research is not named and the

@@ -59,9 +59,8 @@ weigh whether the work justifies three stages before starting.
 
 ## Source
 
-- "7 agent orchestration patterns backed by research", YouTube talk
-  (https://www.youtube.com/watch?v=IA6tr2Vq-3s); speaker not named in the
-  transcript. Transcript:
+- "7 agent orchestration patterns backed by research", YouTube talk by CS Dojo
+  (https://www.youtube.com/watch?v=IA6tr2Vq-3s). Transcript:
   `youtube-transcript/7-agent-orchestration-patterns-backed-by-research.md`,
   pattern 7 at 11:03.
 - Evidence: in the speaker's words, each component is backed by research, "the

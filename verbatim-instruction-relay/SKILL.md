@@ -44,9 +44,8 @@ verbatim. A quotation loses less context than a paraphrase.
 
 ## Source
 
-- "7 agent orchestration patterns backed by research", YouTube talk
-  (https://www.youtube.com/watch?v=IA6tr2Vq-3s); speaker not named in the
-  transcript. Transcript:
+- "7 agent orchestration patterns backed by research", YouTube talk by CS Dojo
+  (https://www.youtube.com/watch?v=IA6tr2Vq-3s). Transcript:
   `youtube-transcript/7-agent-orchestration-patterns-backed-by-research.md`,
   the coordinator problem at 9:20 and pattern 6 at 10:15.
 - Evidence: the speaker's own setup and experience, presented after the five
