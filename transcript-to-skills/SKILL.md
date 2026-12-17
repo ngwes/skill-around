@@ -1,6 +1,6 @@
 ---
 name: transcript-to-skills
-description: Turn a transcript (a talk, tutorial, course lesson, podcast, interview, meeting or any recorded explanation) into as many agent skills as it really contains, each written to its own folder under created-skills/. Use this whenever the user asks to make, extract, derive or pull skills out of a transcript, a video, a talk or a recording ("tira fuori le skill da questo transcript", "che skill verrebbero fuori", "crea una skill da questo video"), even if they only point at a transcript file or a video link and say "make skills from this".
+description: Turn a transcript (a talk, tutorial, course lesson, podcast, interview, meeting or any recorded explanation) into as many agent skills as it really contains, each written to its own folder in the skills folder. Use this whenever the user asks to make, extract, derive or pull skills out of a transcript, a video, a talk or a recording ("tira fuori le skill da questo transcript", "che skill verrebbero fuori", "crea una skill da questo video"), even if they only point at a transcript file or a video link and say "make skills from this".
 ---
 
 # Transcript to skills
@@ -92,7 +92,7 @@ Then adjust:
 - **A combination is its own skill** when the source presents it as a workflow
   with its own occasion. It names the skills it combines, and still says enough
   to be followed alone.
-- **Reuse** what exists: look in `created-skills/` first. If a skill for the
+- **Reuse** what exists: look in the skills folder (step 4) first. If a skill for the
   same situation is already there, extend it and add this source to it rather
   than creating a near-duplicate.
 
@@ -104,9 +104,10 @@ split first; the report at the end shows it either way.
 
 ## 4. Write each skill
 
-Each skill goes in `created-skills/<skill-name>/SKILL.md`, where `created-skills`
-sits in the project root (create it if missing; use another location only if
-the user names one). Read `references/skill-format.md` before writing the first
+Each skill goes in `<skills folder>/<skill-name>/SKILL.md`. The skills folder
+is, in this order: the folder the user names for this request; the folder the
+project's CLAUDE.md names for transcript-to-skills; otherwise `created-skills`
+in the project root, created if missing. Read `references/skill-format.md` before writing the first
 one: it has the required frontmatter, the body layout and the naming rules.
 
 What makes these skills good:
@@ -150,7 +151,7 @@ What makes these skills good:
 
 ### List them in the README
 
-`created-skills/README.md` has a table with one row per skill. Add a row for
+The skills folder's `README.md` has a table with one row per skill. Add a row for
 each skill you create, and update the row of a skill you extend:
 
 ```markdown
@@ -189,11 +190,11 @@ does not match its folder, a missing Source section, references to skills
 that do not exist and skills missing from the README table:
 
 ```powershell
-& "<skill folder>\scripts\check.ps1" -Path "<project root>\created-skills" -Only <skill-a>,<skill-b>
+& "<skill folder>\scripts\check.ps1" -Path "<skills folder>" -Only <skill-a>,<skill-b>
 ```
 
 `<skill folder>` is the folder that contains this file. List after `-Only`
-every skill you created or extended in this run. `created-skills` can also hold
+every skill you created or extended in this run. The skills folder can also hold
 skills that were not made from a transcript and do not follow this format, so
 do not check the whole folder. Fix every `FAIL`; read each `warn` and fix it
 unless it is a false alarm.
@@ -206,6 +207,6 @@ Tell the user, briefly:
 - what was left out of the transcript and why;
 - the gaps: unresolved terms, links that could not be read, anything listed
   under "Added";
-- that skills in `created-skills/` are not loaded automatically. To use one,
+- that skills in the skills folder are not loaded automatically. To use one,
   copy its folder into `.claude/skills/` (this project) or `~/.claude/skills/`
   (every project).

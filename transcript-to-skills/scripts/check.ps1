@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Structural check of skills made from a transcript in a created-skills folder.
+    Structural check of skills made from a transcript in a skills folder.
 
 .DESCRIPTION
     The folder can also hold skills written by hand, which have no Source
@@ -13,7 +13,7 @@
     Exit code 0 when no skill fails, 1 when at least one does, 2 on bad input.
 
 .PARAMETER Path
-    The created-skills folder. Defaults to .\created-skills.
+    The skills folder. Defaults to .\created-skills.
 
 .PARAMETER Only
     Check only these skill folders (names). References are still resolved
@@ -119,7 +119,7 @@ foreach ($dir in $dirs) {
                 foreach ($ref in [regex]::Matches($related.Groups[1].Value, '`([a-z0-9]+(?:-[a-z0-9]+)*)`')) {
                     $refName = $ref.Groups[1].Value
                     if ($refName -eq $dir.Name) { $warnings.Add('Related skills lists the skill itself') }
-                    elseif ($known -notcontains $refName) { $problems.Add("Related skills names '$refName', which is not a folder in created-skills") }
+                    elseif ($known -notcontains $refName) { $problems.Add("Related skills names '$refName', which is not a folder in the skills folder") }
                 }
             }
 
@@ -134,7 +134,7 @@ foreach ($dir in $dirs) {
         }
     }
 
-    if ($null -eq $readme) { $warnings.Add('created-skills has no README.md to list this skill in') }
+    if ($null -eq $readme) { $warnings.Add('the skills folder has no README.md to list this skill in') }
     elseif ($readme -notmatch [regex]::Escape("($($dir.Name)/SKILL.md)")) { $warnings.Add("no row in README.md links to $($dir.Name)/SKILL.md") }
 
     if ($problems.Count -gt 0) {

@@ -3,7 +3,7 @@
 ## Folder
 
 ```
-created-skills/
+<skills folder>/
 └── skill-name/
     └── SKILL.md
 ```
@@ -96,7 +96,7 @@ the transcript nor the video's metadata gives the author or the link, say so
 in three words and move on.
 
 In `## Related skills`, put skill names in backticks; each must be a folder in
-`created-skills/`. A chooser skill lists its options there, one line each with
+the skills folder. A chooser skill lists its options there, one line each with
 the condition that selects it, and its "How" section points to that list.
 
 ## Style
