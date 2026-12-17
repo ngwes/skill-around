@@ -8,6 +8,7 @@ The file is named after the title with spaces turned into "-", for example
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import unicodedata
@@ -72,6 +73,63 @@ def explain_missing_transcript(vid: str) -> str:
     return "the video has no captions"
 
 
+def _base(code: str) -> str:
+    return code.split("-")[0].split("_")[0].lower()
+
+
+def original_audio_language(vid: str) -> str | None:
+    """The language of the video's original audio track, from the watch page.
+
+    A video that YouTube dubs automatically has one audio track per language,
+    and the original is the one marked as default (e.g. id "it.4", "Italian
+    original"). A video with a single audio track carries no such marker.
+    """
+    try:
+        import requests
+
+        html = requests.get(
+            f"https://www.youtube.com/watch?v={vid}",
+            headers={"Accept-Language": "en-US,en;q=0.9"},
+            timeout=30,
+        ).text
+        start = html.index("ytInitialPlayerResponse")
+        start = html.index("{", start)
+        player, _ = json.JSONDecoder().raw_decode(html, start)
+    except Exception:
+        return None
+    for fmt in player.get("streamingData", {}).get("adaptiveFormats", []):
+        track = fmt.get("audioTrack") or {}
+        if track.get("audioIsDefault") and track.get("id"):
+            return _base(track["id"].split(".")[0])
+    return None
+
+
+def spoken_language(vid: str) -> list[str] | None:
+    """Caption languages to ask for so the transcript is in the spoken language.
+
+    markitdown asks for English by default. For a video in another language it
+    then gets either the captions of YouTube's English dub or an automatic
+    translation, not what was actually said. Human captions in the spoken
+    language come first, then the automatic ones. Returns None when the spoken
+    language cannot be established; markitdown's default then applies.
+    """
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+
+        transcripts = list(YouTubeTranscriptApi().list(vid))
+    except Exception:
+        return None
+    spoken = original_audio_language(vid)
+    if spoken is None:
+        generated = {_base(t.language_code) for t in transcripts if t.is_generated}
+        if len(generated) != 1:  # several dubs, or none: no way to tell the original
+            return None
+        spoken = generated.pop()
+    codes = [t.language_code for t in transcripts if _base(t.language_code) == spoken]
+    codes.sort(key=lambda c: next(t.is_generated for t in transcripts if t.language_code == c))
+    return codes or None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="yt-transcript",
@@ -83,7 +141,7 @@ def main() -> int:
     parser.add_argument(
         "-l", "--lang", nargs="+", metavar="CODE",
         help="transcript languages in order of preference, e.g. --lang it en "
-        "(default: English, then the video's first listed language)",
+        "(default: the language spoken in the video, as captioned by YouTube)",
     )
     parser.add_argument(
         "--transcript-only", action="store_true",
@@ -109,7 +167,8 @@ def main() -> int:
 
     # Playlist, timestamp and tracking parameters are irrelevant to the transcript.
     url = f"https://www.youtube.com/watch?v={vid}"
-    kwargs = {"youtube_transcript_languages": args.lang} if args.lang else {}
+    languages = args.lang or spoken_language(vid)
+    kwargs = {"youtube_transcript_languages": languages} if languages else {}
     try:
         result = MarkItDown().convert(url, **kwargs)
     except Exception as exc:
@@ -138,6 +197,7 @@ def main() -> int:
 
     print(f"title: {title or '(none, used the video id)'}")
     print(f"file: {path.name}")
+    print(f"languages asked: {', '.join(languages) if languages else 'markitdown default (en)'}")
     print(f"chars: {len(content)}")
     return 0
 

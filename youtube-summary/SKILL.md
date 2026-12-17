@@ -14,8 +14,9 @@ you may already know about the video or its author.
 - If the user points at a transcript file, read that.
 - Otherwise fetch it with the `markitdown-docker` skill (`yt-transcript`, saved
   in the project's `youtube-transcript` folder by default). Do not pass
-  `--lang`: summarize from the original captions, then write the summary in the
-  user's language. If the same video was fetched before, the fetch overwrites
+  `--lang`: the default gets the captions in the language spoken in the video,
+  and you write the summary in the user's language. A translated transcript
+  loses what the speaker actually said. If the same video was fetched before, the fetch overwrites
   that file with a fresh copy; that is expected.
 - If there is no transcript (exit code 3: captions disabled, video unavailable,
   YouTube blocking the request), say so and why, and stop. Do not summarize from

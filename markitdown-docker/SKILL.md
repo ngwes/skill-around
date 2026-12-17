@@ -45,17 +45,24 @@ The output file is named after the video title with spaces replaced by `-`:
 "7 agent orchestration patterns backed by research" is saved as
 `7-agent-orchestration-patterns-backed-by-research.md`. Do not pick a name
 yourself and do not rename the result: the user asked for exactly this naming.
-The command prints `title:`, `file:` (the bare file name) and `chars:`. Join the
-file name to the host output folder and report that full path to the user.
+The command prints `title:`, `file:` (the bare file name), `languages asked:`
+and `chars:`. Join the file name to the host output folder and report that full
+path to the user.
 
 - Any YouTube URL form works (watch, youtu.be, shorts, embed, live, with or
   without playlist parameters), and so does a bare video id.
 - Put options after the URL.
-- `--lang it en` sets the transcript languages in order of preference. Without
-  it markitdown tries English, then the video's first listed language. If a
-  requested language has no captions, YouTube's automatic translation into the
-  first requested language is used. Pass `--lang` when the user asks for a
-  specific language; otherwise leave it out to get the original captions.
+- Without `--lang` the transcript is in the language spoken in the video:
+  human captions in that language when there are any, otherwise YouTube's
+  automatic ones. Leave `--lang` out unless the user asks for a specific
+  language. Many videos also carry captions for YouTube's automatic dubs into
+  other languages, which are not what the speaker said; the default skips them.
+  When the spoken language cannot be established, `languages asked:` shows
+  markitdown's default, English.
+- `--lang it en` asks for those languages instead, in order of preference. A
+  language the video has no captions for usually fails with exit code 3 and
+  the list of languages that exist, because YouTube's caption translation is
+  not reliably available.
 - `--transcript-only` writes just the transcript text. By default the file also
   has the title, metadata and description, which is what the user normally wants.
 - Characters Windows forbids in file names (`< > : " / \ | ? *`) are dropped
